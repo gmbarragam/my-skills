@@ -1,0 +1,37 @@
+# Virtualenvs and caches — never belong in a skills repo
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ai-jail/
+
+# Large binaries. Assessment PDFs/reports must NOT be committed here:
+# this repo is public, and assessment work lives on the private homelab remote.
+*.pdf
+*.zip
+*.tar.gz
+*.png
+*.jpg
+*.jpeg
+
+# Credentials — keep them out even though this repo is private. fact-check harness outputs and any
+# accidental secret material must never be committed.
+.env
+.env.*
+*.key
+*.pem
+# File-only credential globs: a bare *token* would also ignore skill folders
+# such as token-budget/ and their SKILL.md.
+*token*.json
+*token*.txt
+*secret*.json
+*secret*.txt
+*secrets*.env
+*credential*.json
+*credential*.txt
+.fact-check/
+
+
+# Local read-only references to components installed outside this repo
+.audit/
+.claude/worktrees/
