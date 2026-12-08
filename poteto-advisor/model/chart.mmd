@@ -1,0 +1,43 @@
+---
+title: "poteto-advisor: the ladder to agents merging their own PRs"
+---
+stateDiagram-v2
+  state "Legend" as legend {
+    lg0: auto
+    lg1: human
+  }
+  class lg0 orange
+  class lg1 blue
+  s0: Building the base (rungs 1-4)
+  s1: One gate, loops that stop the line (rung 5)
+  s2: Waiting for your decision
+  s3: You kept the human gate
+  s4: Auto-merge trial week
+  s5: Agents merge two-way doors (rung 6)
+  s6: Unattended (rung 7)
+  [*] --> s0
+  s0 --> s1: evidence for the next rung lands
+  s1 --> s0: a lower rung's evidence breaks
+  s1 --> s2: a constraint blocks rung 6: data and a trial go to you
+  s2 --> s0: a lower rung's evidence breaks
+  s2 --> s3: you keep merge human
+  s2 --> s4: you approve the trial
+  s0 --> s2: evidence for the next rung lands
+  s3 --> s0: a lower rung's evidence breaks
+  s4 --> s0: a lower rung's evidence breaks
+  s4 --> s1: reverts pass 5% in the trial
+  s4 --> s5: the trial week ends with few reverts
+  s0 --> s3: evidence for the next rung lands
+  s5 --> s0: a lower rung's evidence breaks
+  s5 --> s1: reverts pass 5% or a lower rung's evidence breaks
+  s5 --> s6: verifier agents run overnight
+  s1 --> s5: the base is fixed
+  s6 --> s0: a lower rung's evidence breaks
+  s6 --> s1: reverts pass 5% or a lower rung's evidence breaks
+  s6 --> s5: a lower rung's evidence breaks
+  class s0 blue
+  class s2 blue
+  class s3 blue
+  class s4 orange
+  class s5 orange
+  class s6 orange

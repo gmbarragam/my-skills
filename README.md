@@ -76,6 +76,12 @@ None of them auto-update except flightboard, which is read live from its folder.
 
 Last checked 2026-12-01: pstack 0.15.50 (latest), flightboard 0.4.0 from its folder.
 
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| [poteto-advisor](poteto-advisor/SKILL.md) | Advises how poteto would approach an intent, from a dated corpus of her posts, answers and talks; refreshed by `poteto-advisor/scripts/refresh.py` |
+
 ## Notes & Assessments
 
 - [Assessment of akitaonrails/my-skills](docs/akita-my-skills-assessment.md):
