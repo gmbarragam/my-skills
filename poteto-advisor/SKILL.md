@@ -35,14 +35,18 @@ Her conclusions that shape every rung:
 ## Steps
 
 1. **Restate** the intent in two sentences at most. With no intent given, the intent is "the next rung".
-2. **Read the constraints.** Read the project's `CLAUDE.md`, `AGENTS.md`, handoff or brief files, and the user's rules. A constraint binds, including one that blocks a rung, such as "merge is always human". Never work around one.
+2. **Read the constraints.** Read the project's `CLAUDE.md` and `AGENTS.md` if they exist, then its brief, docs and handoff files, and the user's rules. Separate owner rules from infrastructure limits (a hosting plan that blocks branch protection, no CI minutes): an owner rule needs the user's decision, an infrastructure limit needs a workaround. A constraint binds, including one that blocks a rung, such as "merge is always human". Never work around one.
 3. **Find the current rung.** For each rung from the bottom, look for its evidence in the repo and its history: run the check commands, read CI config, count repeated fixes in `git log`. The current rung is the highest one whose evidence holds and whose lower rungs hold too. Report the evidence for each rung, labeled measured or inferred.
-4. **Search the corpus** for what she says about the next rung and about the intent. Grep `references/sources/` for the key terms and read each hit in context. Where sources disagree, the newer one wins. Say what she changed her mind on and when.
+   - A rung partly holds when its evidence exists but agents still work around it. Count it as failing and name what is missing. Evidence for a higher rung while a lower one fails is "shape exists", not a hold.
+   - Rung 2 fails when commit messages or PRs show agents building throwaway harnesses, configs, or scripts to verify, even if e2e tests exist.
+   - To count repeated fixes, group `git log` subjects and diffs by what the fix removed, not by the words in the subject. A class counts at two occurrences.
+   - If an agent session already merges after verifying, record it under rung 6 as "a session merges by hand" and treat the human gate as delegated, not removed.
+4. **Search the corpus** for what she says about the next rung and about the intent. Grep `references/sources/` for the key terms and her phrasings of the idea ("repeat", "again", "every time" as well as "twice"), and read each hit in context. Where sources disagree, the newer one wins. Say what she changed her mind on and when.
 5. **Pick the smallest step** that moves the next rung and ends in a check that can pass or fail. Write it:
    - **What she would do**, as concrete steps, each citing a source file and a short verbatim quote with its date or `[mm:ss]`.
-   - **The pstack skills** for it. Read each `SKILL.md` under `~/.claude/plugins/cache/cursor-plugins/pstack/*/skills/` before naming it, and drop any the installed version lacks.
+   - **The pstack skills** for it. Read each `SKILL.md` under the newest version folder in `~/.claude/plugins/cache/cursor-plugins/pstack/` before naming it, and drop any the installed version lacks.
    - **A ready prompt** in her style: short, imperative, ending with how to prove the result ("prove empirically", "come back with a demo").
-   - **Where her context doesn't transfer.** She has Cursor cloud agents, Grok Bot routines, and a large token budget. Name each step that depends on one, with the local equivalent or "none".
+   - **Where her context doesn't transfer.** She has Cursor cloud agents, Grok Bot routines, a paid GitHub plan with branch protection and CI, and a large token budget. Name each step that depends on one, with the local equivalent or "none".
 6. **Go forward.** If the step is reversible and no constraint blocks it, start it under `/poteto-mode` and come back with the result. If a constraint blocks the next rung, stop at the edge. Give the user the data for and against relaxing it, and propose a measured experiment with a stop rule written in advance, such as "auto-merge two-way doors for a week; restore the human gate if reverts pass 5%". The user decides.
 7. **Guard auto-merge once it is on.** These hold at all times, not only during the trial, and `model/Ladder.tla` checks them with TLC:
    - Measure the rung again right before a trial starts. If the base broke while the proposal waited, the approval doesn't start it.

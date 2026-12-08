@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import textwrap
 import time
 import urllib.parse
 import urllib.request
@@ -175,7 +176,8 @@ def vtt_to_text(path):
             out.append(f"\n\n[{stamp // 60:02d}:{stamp % 60:02d}]")
             mark = stamp
         out.append(line)
-    return " ".join(out).replace("&gt;", ">").strip()
+    text = " ".join(out).replace("&gt;", ">").strip()
+    return "\n".join("\n".join(textwrap.wrap(p, 160)) for p in text.split("\n"))
 
 
 def build_video(video_id, note):
