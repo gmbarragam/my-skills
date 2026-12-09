@@ -82,6 +82,14 @@ Last checked 2026-12-01: pstack 0.15.50 (latest), flightboard 0.4.0 from its fol
 | --- | --- |
 | [poteto-advisor](poteto-advisor/SKILL.md) | Advises how poteto would approach an intent, from a dated corpus of her posts, answers and talks; refreshed by `poteto-advisor/scripts/refresh.py` |
 
+### Third-party content
+
+`poteto-advisor/references/sources/` holds public posts, answers, and talk and interview transcripts of
+poteto (Lauren Tan), collected for personal study. The text belongs to her, and every file
+links to its original. People who asked her questions appear without their handles. A post
+she quotes from someone else is linked, not copied. If you are an author and want something
+removed, open an issue and it will be taken down.
+
 ## Notes & Assessments
 
 - [Assessment of akitaonrails/my-skills](docs/akita-my-skills-assessment.md):
