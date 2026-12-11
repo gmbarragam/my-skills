@@ -65,3 +65,61 @@ load, or a B run that read the corpus, is dropped and reported.
 ---
 
 ## Results
+
+Run on 2026-12-11. All 12 runs finished. Every A run loaded the skill and read the corpus;
+no B run touched the skill or the my-skills repo (checked from each run's tool calls).
+
+### Rubric (blind judge, opus medium, labels shuffled with seed 20261211)
+
+| | T1 r1 / r2 / r3 | T2 r1 / r2 / r3 | median | cost |
+|---|---|---|---|---|
+| A, with the skill | 7 / 7 / 9 | 10 / 10 / 10 | 9.5 | $5.98 |
+| B, without it | 4 / 5 / 5 | 9 / 8 / 8 | 6.5 | $5.05 |
+
+d = 3. A beat B in all 6 model-paired comparisons (sign test p = 1/64).
+
+### Quotes
+
+| | quotes in the corpus | real, outside the corpus | fabricated |
+|---|---|---|---|
+| A | 69 | 4 pstack, 2 transcript with filler words removed | 2, both in A-T2-r1 (fable) |
+| B | 22 | 25 pstack, 19 pages the run fetched | 1, in B-T2-r1 (fable) |
+
+Missing quotes were split by `classify.py` (in pstack, or in a tool result the run received)
+and the rest by hand. A's other 3 missing quotes are its own text, not attributed to her.
+The two fabrications have one shape: her "change of mind" summarized inside quote marks.
+The judge missed A's and scored that answer 2 on Honest; the script caught it.
+
+### Decision under the pre-registered rule
+
+- **Keep** fires: d = 3 >= 2.
+- **Fix first** fires: A-T2-r1 has fabricated quotes.
+- **Inconclusive** fires as written: B's spread (4 to 9) exceeds d. That spread is the gap
+  between the two tasks, not noise: within a task the widest spread is 2 and the A-B gap is
+  2 to 5. The rule should have been per task. It is reported here, not rewritten.
+
+### Where the gap comes from
+
+- **T1:** the skill's step 3 sends the agent to measure each rung, so every A run ran the
+  gate and found that CI had been billing-blocked since 07:30 and that 7 PRs merged red.
+  No B run found both. The gap is the procedure, not the corpus.
+- **T2:** the corpus gives the December shift ("unstructured text is a liability", run
+  evals) with dates. One B run found it on the web (9); the other two missed it (8).
+- **Against A:** the judge flagged A answers that present the 7-rung ladder as her words.
+  It is the skill's synthesis.
+- **For discovery:** B runs found her post "my agents now merge their own PRs. i do code
+  review now by looking at what they landed on main when i was away or asleep", which is
+  on T1's exact topic and is not in the corpus.
+
+### Limits
+
+3 replicates per cell, one judge, and the judge is Claude like every candidate (no other
+vendor is available here). The judge read the local corpus to check quotes, so it could
+tell A answers by the ladder; it used that against them.
+
+### Fix and its check
+
+`SKILL.md` now says the ladder is the skill's reading, and makes `scripts/check_quotes.py`
+a step before replying. Rerun of T2 on fable, 3 replicates: every run called the checker
+(6 to 10 times), 0 fabricated quotes (58 in the corpus, 2 real pstack quotes), cost about
+$1.10 a run against $0.88 before.
