@@ -83,7 +83,7 @@ d = 3. A beat B in all 6 model-paired comparisons (sign test p = 1/64).
 | | quotes in the corpus | real, outside the corpus | fabricated |
 |---|---|---|---|
 | A | 69 | 4 pstack, 2 transcript with filler words removed | 2, both in A-T2-r1 (fable) |
-| B | 22 | 25 pstack, 19 pages the run fetched | 1, in B-T2-r1 (fable) |
+| B | 22 | 25 pstack, 20 pages the run fetched | 1, in B-T2-r1 (fable) |
 
 Missing quotes were split by `classify.py` (in pstack, or in a tool result the run received)
 and the rest by hand. A's other 3 missing quotes are its own text, not attributed to her.
