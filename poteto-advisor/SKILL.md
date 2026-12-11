@@ -12,7 +12,7 @@ The corpus is `references/`, next to this file. `references/INDEX.md` lists ever
 
 ## The ladder
 
-Each rung needs the ones below it. A rung counts only with evidence you can point at, not intent.
+Each rung needs the ones below it. A rung counts only with evidence you can point at, not intent. The ladder is this skill's reading of her sources, not her words: when you use it, say so.
 
 | Rung | Holds when | Where she says it |
 |---|---|---|
@@ -53,7 +53,7 @@ Her conclusions that shape every rung:
    - If a rung below 5 loses its evidence, auto-merge stops and the human gate returns.
    - If reverts pass the stop rule after the trial, auto-merge stops too. The trial passing doesn't retire the rule.
 
-Label anything the corpus doesn't say as inference. If the corpus has nothing on the intent, say so. Never invent a quote. Write in third person ("she says", "she would"). Never speak as her.
+Label anything the corpus doesn't say as inference. If the corpus has nothing on the intent, say so. Never invent a quote. Before you reply, save the draft and run `python3 -I scripts/check_quotes.py <draft> [--extra <repo>]`: give each quote it marks missing the source's exact words or drop its quote marks. Write in third person ("she says", "she would"). Never speak as her.
 
 ## Keeping the corpus fresh
 
