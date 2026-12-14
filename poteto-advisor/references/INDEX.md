@@ -1,9 +1,10 @@
 # Sources, newest first
 
-Built 2026-12-09 by scripts/refresh.py from sources.tsv.
+Built 2026-12-14 by scripts/refresh.py from sources.tsv.
 
 | date | source | author Q&A | topics | file |
 |---|---|---|---|---|
+| 2026-12-11 | [introducing software factories as code (satire)](https://x.com/poteto/status/2131281895103385616) | 0 | lint, review, merge, prompt, plan, factory, satire | sources/2026-12-11-introducing-software-factories-as-code.md |
 | 2026-12-07 | [software factory: the concrete technique list](https://x.com/poteto/status/2130046873268334977) | 7 | verification, lint, type, test, review, loop, prompt, skill, architecture, factory, formal | sources/2026-12-07-software-factory-the-concrete-technique-list.md |
 | 2026-12-06 | [centralized software factories are planned economies](https://x.com/poteto/status/2129382835240710394) | 6 | skill, plan, factory | sources/2026-12-06-centralized-software-factories-are-planned-econo.md |
 | 2026-12-03 | [audit unstructured agent-facing text (prompt)](https://x.com/poteto/status/2128595523787431957) | 1 | lint, type, test, prompt, skill, architecture, empirical | sources/2026-12-03-audit-unstructured-agent-facing-text-prompt.md |
@@ -30,6 +31,7 @@ Built 2026-12-09 by scripts/refresh.py from sources.tsv.
 | 2026-10-10 | [catch up after 16 parallel projects (/bro)](https://x.com/poteto/status/2109024196760305861) | 10 | prompt, skill | sources/2026-10-10-catch-up-after-16-parallel-projects-bro.md |
 | 2026-10-04 | [/correct and agent-friendly architecture (prompt)](https://x.com/poteto/status/2106542593656111276) | 8 | lint, type, test, review, merge, prompt, skill, plan, architecture, correct | sources/2026-10-04-correct-and-agent-friendly-architecture-prompt.md |
 | 2026-10-03 | [Matt Pocock live interview, 2026-10-03](https://www.youtube.com/watch?v=MN9dGgmLyso) | 0 | verification, lint, type, test, review, loop, merge, trust, prompt, skill, factory, routine, formal, correct | sources/2026-10-03-matt-pocock-live-interview-2026-10-03.md |
+| 2026-09-29 | [restate my goals in your own words](https://x.com/poteto/status/2104744961904394699) | 3 | prompt | sources/2026-09-29-restate-my-goals-in-your-own-words.md |
 | 2026-09-09 | [Complete Guide to pstack Pt. 2 (research, planning, architecture)](https://x.com/poteto/status/2097732320606507506) | 12 | verification, type, test, review, loop, trust, prompt, skill, plan, prototype, architecture, correct, empirical | sources/2026-09-09-complete-guide-to-pstack-pt-2-research-planning-.md |
 | 2026-08-31 | [Complete Guide to pstack Pt. 1 (verification)](https://x.com/poteto/status/2094457600259842065) | 14 | verification, lint, type, test, loop, merge, trust, prompt, skill, plan, prototype, architecture, routine, correct | sources/2026-08-31-complete-guide-to-pstack-pt-1-verification.md |
 | 2026-08-13 | [cloud agents plus verification swarm (prompt)](https://x.com/poteto/status/2087977008253071816) | 13 | verification, test, loop, merge, trust, prompt, skill, cost | sources/2026-08-13-cloud-agents-plus-verification-swarm-prompt.md |
