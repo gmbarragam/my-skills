@@ -33,7 +33,7 @@ API = "https://api.fxtwitter.com/2/conversation/"
 FRESH = "--fresh" in sys.argv
 SUBTHREADS = 150  # per post: open only the most-replied-to comments, where the author's answers sit
 TOPICS = ["verification", "lint", "type", "test", "review", "loop", "merge", "trust", "prompt", "skill",
-          "plan", "prototype", "architecture", "factory", "routine", "cost", "formal", "correct", "empirical", "satire"]
+          "plan", "prototype", "architecture", "factory", "routine", "cost", "formal", "correct", "empirical"]
 
 
 def get(status_id, cursor=None):
@@ -153,17 +153,6 @@ def build_post(status_id, note):
     return name, date(s), note, url, len(qa), topics(body)
 
 
-def build_manual(status_id, note):
-    for f in sorted(OUT.glob("*.md")):
-        body = f.read_text()
-        if f"/status/{status_id}\n" in body:
-            day = re.search(r"^- date: (\S+)", body, re.M).group(1)
-            url = re.search(r"^- url: (\S+)", body, re.M).group(1)
-            return f.name, day, note, url, body.count("\n- Q: "), topics(body)
-    print(f"  {status_id}: no hand-written file in {OUT}", file=sys.stderr)
-    return None
-
-
 def topics(body):
     low = body.lower().replace("link rule", "lint rule")
     return ", ".join(t for t in TOPICS if t in low)
@@ -226,8 +215,7 @@ def main():
         if only and sid not in only:
             continue
         print(f"{kind} {sid} {note}", file=sys.stderr)
-        build = {"post": build_post, "manual": build_manual, "video": build_video}[kind]
-        built = build(sid, note)
+        built = build_post(sid, note) if kind == "post" else build_video(sid, note)
         if built:
             rows.append(built)
     if only:
