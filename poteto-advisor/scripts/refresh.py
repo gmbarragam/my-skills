@@ -118,6 +118,8 @@ def build_post(status_id, note):
             lines += ["", "## Thread", "", t.get("text") or ""]
     article = s.get("article") or {}
     if article:
+        if not (article.get("content") or {}).get("blocks"):
+            print(f"  {status_id}: article has no body; delete its -0.json cache and rerun --only", file=sys.stderr)
         lines += ["", f"## Article: {article.get('title')}", ""]
         for b in (article.get("content") or {}).get("blocks", []):
             text = b.get("text", "")
